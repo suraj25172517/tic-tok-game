@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe — Ultimate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-x">X</span>
+        <span class="logo-o">O</span>
+      </div>
+      <h1>Tic Tac Toe</h1>
+      <p class="tagline">Classic strategy · Premium edition</p>
+    </header>
+
+    <section class="scoreboard">
+      <div class="score-card player-x">
+        <span class="score-label">Player X</span>
+        <span class="score-value" id="score-x">0</span>
+      </div>
+      <div class="score-card draws">
+        <span class="score-label">Draws</span>
+        <span class="score-value" id="score-draw">0</span>
+      </div>
+      <div class="score-card player-o">
+        <span class="score-label" id="player-o-label">Player O</span>
+        <span class="score-value" id="score-o">0</span>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="control-group">
+        <label for="mode">Mode</label>
+        <select id="mode">
+          <option value="pvp">2 Players</option>
+          <option value="ai" selected>vs Computer</option>
+        </select>
+      </div>
+      <div class="control-group" id="difficulty-group">
+        <label for="difficulty">AI Level</label>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard" selected>Impossible</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="first">You play</label>
+        <select id="first">
+          <option value="X" selected>X (go first)</option>
+          <option value="O">O (go second)</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="status-bar" id="status" role="status" aria-live="polite">
+      <span class="turn-indicator x-active" id="turn-x">X</span>
+      <span class="status-text" id="status-text">Your turn — place X</span>
+      <span class="turn-indicator o-inactive" id="turn-o">O</span>
+    </div>
+
+    <div class="board-wrapper">
+      <div class="board-glow"></div>
+      <div class="board" id="board" role="grid" aria-label="Tic tac toe board"></div>
+      <svg class="win-line" id="win-line" aria-hidden="true">
+        <line x1="0" y1="0" x2="0" y2="0" />
+      </svg>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btn-restart">New Round</button>
+      <button type="button" class="btn btn-secondary" id="btn-reset">Reset Scores</button>
+    </div>
+  </main>
+
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-icon" id="modal-icon"></div>
+      <h2 id="modal-title">Victory!</h2>
+      <p id="modal-message">Player X wins the round</p>
+      <button type="button" class="btn btn-primary" id="btn-modal">Play Again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
